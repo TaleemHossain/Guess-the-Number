@@ -15,7 +15,7 @@ function reload() {
     head.classList.remove("gameWon", "gameLost");
 
     ipt.classList.remove("gameWon", "gameLost");
-    ipt.placeholder = "Guess a Number 1 to 1000";
+    ipt.placeholder = "1 to 1000";
 
     const btn = document.querySelector(".result button");
     btn.remove();
