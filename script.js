@@ -1,52 +1,50 @@
 let a = 1 - Math.random();
 a = Math.ceil(a * 1000);
 let tries = 0;
+const ipt = document.querySelector("input");
+const bt = document.querySelector("button");
+bt.addEventListener("click", guess)
+const head = document.querySelector(".heading");
+const p = document.querySelector(".result p");
 
 function check(str) {
     return /^\d+$/.test(str);
 }
 
 function reload() {
-    const head = document.querySelector(".heading");
     head.classList.remove("gameWon", "gameLost");
+
+    ipt.classList.remove("gameWon", "gameLost");
+    ipt.placeholder = "Guess a Number 1 to 1000";
 
     const btn = document.querySelector(".result button");
     btn.remove();
 
-    const ipt = document.querySelector("input");
-    ipt.placeholder = "Guess a Number 1 to 1000";
-
-    const p = document.querySelector(".result p");
     p.textContent = "";
 
     a = 1 - Math.random();
     a = Math.ceil(a * 1000);
     tries = 0;
 
-    const bt = document.querySelector("button");
     bt.hidden = false;
     bt.addEventListener("click", guess);
 }
 
 function gameOver(code) {
-    const bt = document.querySelector("button");
     bt.removeEventListener("click", guess);
     bt.hidden = true;
 
-    const ipt = document.querySelector("input");
-    ipt.placeholder = "Done";
-
-    const p = document.querySelector(".result p");
-    const head = document.querySelector(".heading");
     if (code == 0) {
-        p.textContent += ` \nYou Have Won. `;
+        ipt.placeholder = "You Have Won";
         head.classList.add("gameWon");
+        ipt.classList.add("gameWon");
     }
     else {
-        p.textContent += ` \nYou Have Lost. `;
+        ipt.placeholder = "You Have Lost";
         head.classList.add("gameLost");
+        ipt.classList.add("gameLost");
     }
-    p.textContent += `The Original Number was ${a}. Wanna Retry?`;
+    p.textContent = `The Original Number was ${a}. You used ${tries} tries, Wanna Try Again?`;
 
     const res = document.querySelector(".result");
     const retry = document.createElement("button");
@@ -56,7 +54,6 @@ function gameOver(code) {
 }
 
 function evaluate(str) {
-    const p = document.querySelector(".result p");
     if (str == "") {
         p.textContent = `GUESS SOMETHING (${tries} tries).`;
     }
@@ -91,11 +88,7 @@ function evaluate(str) {
 }
 
 function guess() {
-    const ipt = document.querySelector("input");
     const str = ipt.value;
     ipt.value = ""
     evaluate(str)
 }
-
-const bt = document.querySelector("button")
-bt.addEventListener("click", guess)
