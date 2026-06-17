@@ -13,6 +13,9 @@ function reload() {
     const btn = document.querySelector(".result button");
     btn.remove();
 
+    const ipt = document.querySelector("input");
+    ipt.placeholder = "Guess a Number 1 to 1000";
+
     const p = document.querySelector(".result p");
     p.textContent = "";
 
@@ -29,6 +32,9 @@ function gameOver(code) {
     const bt = document.querySelector("button");
     bt.removeEventListener("click", guess);
     bt.hidden = true;
+
+    const ipt = document.querySelector("input");
+    ipt.placeholder = "Done";
 
     const p = document.querySelector(".result p");
     const head = document.querySelector(".heading");
@@ -52,29 +58,29 @@ function gameOver(code) {
 function evaluate(str) {
     const p = document.querySelector(".result p");
     if (str == "") {
-        p.textContent = `GUESS SOMETHING (${tries} tries)`;
+        p.textContent = `GUESS SOMETHING (${tries} tries).`;
     }
     else if (!check(str)) {
-        p.textContent = `You Entered \"${str}\"!!! Please Enter a VALID INTEGER from 1 to 1000 (${tries} tries)`;
+        p.textContent = `You Entered \"${str}\"!!! Please Enter a VALID INTEGER from 1 to 1000 (${tries} tries).`;
     }
     else {
         let n = parseInt(str, 10);
 
         if (n < 1 || n > 1000) {
-            p.textContent = `You Entered ${n}!!! Please Enter a VALID Integer from 1 to 1000 (${tries} tries)`;
+            p.textContent = `You Entered ${n}!!! Please Enter a VALID Integer from 1 to 1000 (${tries} tries).`;
         }
         else {
             tries++;
             if (n == a) {
-                p.textContent = `You have GUESSED CORRECTLY in ${tries} tries`;
+                p.textContent = `You have GUESSED CORRECTLY in ${tries} tries.`;
                 gameOver(0);
             }
             else {
                 if (n > a) {
-                    p.textContent = `INCORRECT GUESS, the Original Number is LOWER than ${n} (${tries} tries)`;
+                    p.textContent = `INCORRECT GUESS, the Original Number is LOWER than ${n} (${tries} tries).`;
                 }
                 else {
-                    p.textContent = `INCORRECT GUESS, the Original Number is HIGHER than ${n} (${tries} tries)`;
+                    p.textContent = `INCORRECT GUESS, the Original Number is HIGHER than ${n} (${tries} tries).`;
                 }
                 if (tries >= 10) {
                     gameOver(1);
